@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>just for u</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+text-align:center;
+font-family:Arial;
+background:linear-gradient(#0f2027,#203a43,#2c5364);
+overflow:hidden;
+color:white;
+}
+
+#moon{
+position:absolute;
+top:60px;
+right:80px;
+width:120px;
+height:120px;
+background:#f5f3ce;
+border-radius:50%;
+box-shadow:0 0 40px white;
+}
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.3;}
+to{opacity:1;}
+}
+
+h1{
+margin-top:120px;
+font-size:55px;
+}
+
+#message{
+font-size:26px;
+width:70%;
+margin:auto;
+margin-top:20px;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#00bfff;
+color:white;
+cursor:pointer;
+}
+
+.butterfly{
+position:absolute;
+font-size:34px;
+animation:fly 8s linear infinite;
+}
+
+@keyframes fly{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+#popup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:black;
+padding:30px;
+border-radius:20px;
+width:320px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="moon"></div>
+
+<h1>THIS IS FOR U AJITH❤️</h1>
+
+<p id="message"></p>
+
+<button onclick="surpriseButterflies()">Click For Surprise 🦋</button>
+
+<div id="popup">
+<h2>For You ❤️</h2>
+<p>
+that day(8 mar 2025) that time(9:36 PM) , naa nenachu kuda paakala ipdi oru person en life la varuvaanganu,but thanks for coming my life . nee en life la vandha andha naal ah naa ennikume maraka maaten because its womens day also , athe maathiri en life la enaku kedacha oru gift nu thaan sollanum. enna andha maathiri paathukitta, en life la unna epome miss pannave maaten.and kadaisivaraikum ithe maathiri oru nalla frnd ah irupanu nampuren and one more time thanks for coming into my life . indha one year la naa unkuda evlovo sanda potrukken , pesama irundhuruken, but nee ipovaraikum enkuda ellathulayum irundhuruka , athuke unaku award  kudukalam bro , and indha one year la unna ethachum kastapaduthirunthena i am really sorry , naa venum nu pannala ajith. and ellathukum rompa rompa sorry and thanks a lot idiot ❤️</p>
+<button onclick="closeLetter()">Close</button>
+</div>
+
+<script>
+
+var text="That day I never expected someone like you would come into my life. Thank you for being part of my life. You are a special gift to me ajith ❤️";
+
+var i=0;
+
+function typing(){
+if(i<text.length){
+document.getElementById("message").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,40);
+}
+}
+
+typing();
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(star);
+
+}
+
+function createButterfly(){
+
+var butterfly=document.createElement("div");
+
+butterfly.className="butterfly";
+
+butterfly.innerHTML="🦋";
+
+butterfly.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(butterfly);
+
+setTimeout(()=>{butterfly.remove()},8000);
+
+}
+
+setInterval(createButterfly,500);
+
+function surpriseButterflies(){
+
+document.getElementById("popup").style.display="block";
+
+}
+
+function closeLetter(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
